@@ -50,6 +50,10 @@ See the table in the README. Required for production: `DATABASE_URL`, a non-defa
 - A WIN1252 cluster created by an early version of the embedded launcher cannot store non-Latin text. New clusters are created as UTF8; recreate an old `.pgdata/dev` directory (delete it and re-run `npm run dev`) to pick that up.
 - Back up with standard PostgreSQL tooling (`pg_dump`). The event log is append-only; do not truncate it.
 
+## Public demo without a token (open demo mode)
+
+For a short-lived public demo (for example a tunnel to your own machine) set `NEXORA_OPEN_DEMO=1` next to a non-default `NEXORA_ACCESS_TOKEN`. The sign-in page then shows an "Enter the demo" button and visitors need no token. This gives every visitor full operator access; read [SECURITY.md](SECURITY.md#open-demo-mode-opt-in-public-demos-only) before using it, and do not combine it with a live provider key.
+
 ## Hardening checklist before exposing it
 
 1. Put it behind TLS; set `NEXORA_COOKIE_SECURE=1`.

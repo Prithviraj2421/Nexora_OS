@@ -48,6 +48,29 @@ describe('authentication', () => {
     expect(bad.body.error.code).toBe('VALIDATION_ERROR');
   });
 
+  describe('open demo sign-in (NEXORA_OPEN_DEMO)', () => {
+    const prev = process.env.NEXORA_OPEN_DEMO;
+    afterAll(() => { if (prev === undefined) delete process.env.NEXORA_OPEN_DEMO; else process.env.NEXORA_OPEN_DEMO = prev; });
+
+    it('is refused (403 DEMO_ACCESS_DISABLED) unless the server opted in', async () => {
+      delete process.env.NEXORA_OPEN_DEMO;
+      const r = await call(login, '/api/auth/login', { auth: 'none', body: { demo: true } });
+      expect(r.status).toBe(403);
+      expect(r.body.error.code).toBe('DEMO_ACCESS_DISABLED');
+    });
+
+    it('when opted in, issues a working session without a token; ambiguous or empty bodies stay rejected', async () => {
+      process.env.NEXORA_OPEN_DEMO = '1';
+      const r = await call(login, '/api/auth/login', { auth: 'none', body: { demo: true } });
+      expect(r.status).toBe(200);
+      expect(r.headers.get('set-cookie') ?? '').toMatch(/HttpOnly/i);
+      expect((await call(login, '/api/auth/login', { auth: 'none', body: {} })).status).toBe(400);
+      expect((await call(login, '/api/auth/login', { auth: 'none', body: { demo: true, token: 'x' } })).status).toBe(400);
+      expect((await call(login, '/api/auth/login', { auth: 'none', body: { demo: false } })).status).toBe(400);
+      expect((await call(login, '/api/auth/login', { auth: 'none', body: { token: 'nope' } })).status).toBe(401); // token path unchanged
+    });
+  });
+
   it('login succeeds, sets an HttpOnly SameSite=Lax session cookie and a readable CSRF cookie', async () => {
     const c = await loginCookies(login);
     const session = c.setCookies.find((x) => x.startsWith('nexora_session='))!;

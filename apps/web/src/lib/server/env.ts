@@ -43,6 +43,13 @@ export const sessionTtlSec = (): number => num('NEXORA_SESSION_TTL_MIN', 12 * 60
 /** a live-provider API key is present in the environment (the key itself is never exposed) */
 export const liveConfigured = (): boolean => Boolean(process.env.OPENAI_API_KEY?.trim());
 
+/**
+ * Opt-in OPEN DEMO mode (NEXORA_OPEN_DEMO=1): the login page offers a one-click sign-in that needs no access token. Anyone who can reach
+ * the URL gets full operator access, so it is for throwaway public demos only. NEXORA_ACCESS_TOKEN must still be set to a non-default value
+ * (it signs the session cookies), and token sign-in keeps working.
+ */
+export const openDemo = (): boolean => process.env.NEXORA_OPEN_DEMO === '1';
+
 export const trustProxy = (): boolean => process.env.NEXORA_TRUST_PROXY === '1';
 
 export interface RateLimitConfig { read: number; write: number; login: number; authFail: number; windowSec: number; loginWindowSec: number }

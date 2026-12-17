@@ -50,6 +50,15 @@ This document describes what the API layer (`apps/web/src/lib/server/**`, `apps/
 - No Next.js `proxy`/middleware layer is installed (outside the API ownership): authentication is enforced per route handler, not at the edge. Pages are not protected by the API layer (they are static shells that call the API).
 - No SBOM or continuous dependency scanning. A one-off `npm audit` on 2026-12-17 reported **4 moderate** findings, all one chain: `drizzle-kit` (a dev-time migration generator) → `@esbuild-kit/*` → `esbuild <= 0.24.2` (GHSA-67mh-4wv8-2f99: a website can send requests to a running esbuild *development server* and read the response). It is not in the web, worker or production path and no esbuild dev server is started by this project; the only offered fix is a breaking downgrade of drizzle-kit, which was not applied. Re-run `npm audit` before any release. Page routes get `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy: same-origin` and a restrictive `Permissions-Policy` from `apps/web/next.config.ts`; there is **no Content-Security-Policy** (Next.js inline scripts and the 3D scene would need a nonce-based policy that has not been designed). XSS defence therefore rests on output encoding (see below), not on CSP.
 
+## Open demo mode (opt-in, public demos only)
+
+`NEXORA_OPEN_DEMO=1` makes the login page offer a one-click "Enter the demo" button (`POST /api/auth/login` with `{ "demo": true }`) that issues a normal session **without an access token**. It is **off by default**; without it the server answers 403 `DEMO_ACCESS_DISABLED`. Consequences to understand before turning it on:
+
+- **Anyone who can reach the URL gets full operator access**: they can run, cancel and approve work, edit agents, budgets and memory, and use "Reset demo data" where it works. There is no per-user identity. Use it only for a throwaway demo, never with real data or a live provider key (a visitor could spend your model budget up to the configured caps).
+- `NEXORA_ACCESS_TOKEN` must still be set to a non-default value: it signs the session cookies. Token sign-in and the `X-Nexora-Token` API header keep working unchanged.
+- The login throttle still applies. Sessions are the usual 12 hours and cannot be revoked server-side; stop the server or rotate the token to cut everyone off.
+- Covered by integration tests (refused unless opted in; ambiguous bodies rejected). Not covered: abuse by many anonymous visitors at once.
+
 ## Configuration reference
 
 | Variable | Meaning |
