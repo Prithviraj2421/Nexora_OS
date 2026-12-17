@@ -1,0 +1,3 @@
+{ "name": "@nexora/worker", "version": "0.1.0", "private": true, "type": "module",
+  "scripts": { "dev": "tsx watch src/main.ts", "start": "tsx src/main.ts" },
+  "dependencies": { "@nexora/contracts": "*", "@nexora/database": "*", "@nexora/orchestration": "*", "@nexora/providers": "*", "@nexora/scheduling": "*", "@nexora/observability": "*", "dotenv": "*" } }

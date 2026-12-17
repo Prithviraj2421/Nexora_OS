@@ -1,0 +1,38 @@
+# Conventional path: PostgreSQL + migrations/seed + web + worker.   docker compose up --build
+# (Windows without Docker: use `npm run dev`, which boots a real embedded PostgreSQL instead.)
+services:
+  db:
+    image: postgres:17-alpine
+    environment: { POSTGRES_USER: nexora, POSTGRES_PASSWORD: nexora, POSTGRES_DB: nexora }
+    ports: ["54320:5432"]
+    volumes: ["nexora-pg:/var/lib/postgresql/data"]
+    healthcheck: { test: ["CMD-SHELL", "pg_isready -U nexora"], interval: 3s, timeout: 3s, retries: 20 }
+  migrate:
+    build: { context: ., dockerfile: Dockerfile }
+    command: sh -c "npm run db:migrate && npm run db:seed"
+    environment: { DATABASE_URL: "postgres://nexora:nexora@db:5432/nexora" }
+    depends_on: { db: { condition: service_healthy } }
+  web:
+    build: { context: ., dockerfile: Dockerfile }
+    command: npm run start -w @nexora/web
+    environment:
+      DATABASE_URL: "postgres://nexora:nexora@db:5432/nexora"
+      # Required. The production server refuses the default demo token (AUTH_NOT_CONFIGURED), so pick your own:
+      #   PowerShell:  $env:NEXORA_ACCESS_TOKEN = "choose-a-long-random-string"; docker compose up --build
+      NEXORA_ACCESS_TOKEN: ${NEXORA_ACCESS_TOKEN:?set NEXORA_ACCESS_TOKEN to a non-default value}
+      # The session cookie is Secure by default in production; this compose file serves plain http on localhost.
+      # Set to 1 once you put TLS in front of it.
+      NEXORA_COOKIE_SECURE: ${NEXORA_COOKIE_SECURE:-0}
+      NEXORA_PROVIDER: ${NEXORA_PROVIDER:-simulation}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+    ports: ["3000:3000"]
+    depends_on: { migrate: { condition: service_completed_successfully } }
+  worker:
+    build: { context: ., dockerfile: Dockerfile }
+    command: npm run start -w @nexora/worker
+    environment:
+      DATABASE_URL: "postgres://nexora:nexora@db:5432/nexora"
+      NEXORA_PROVIDER: ${NEXORA_PROVIDER:-simulation}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+    depends_on: { migrate: { condition: service_completed_successfully } }
+volumes: { nexora-pg: {} }

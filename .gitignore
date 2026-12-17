@@ -1,0 +1,20 @@
+node_modules
+.next
+dist
+.env
+.env.local
+.pgdata
+test-results
+playwright-report
+*.tsbuildinfo
+.turbo
+coverage
+.next-e2e
+.e2e
+
+# local tool artifacts
+.playwright-mcp
+/s1.png
+/nowebgl.png
+*.log
+.env.*.local

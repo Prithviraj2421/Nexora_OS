@@ -1,0 +1,2 @@
+{ "name": "@nexora/demo", "version": "0.1.0", "private": true, "type": "module", "main": "src/index.ts", "types": "src/index.ts",
+  "dependencies": { "@nexora/contracts": "*", "@nexora/database": "*", "@nexora/agents": "*", "@nexora/providers": "*", "@nexora/memory": "*", "@nexora/budget-engine": "*", "@nexora/policy-engine": "*", "@nexora/scheduling": "*" } }

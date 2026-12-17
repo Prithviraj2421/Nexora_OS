@@ -1,0 +1,90 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/space-grotesk';
+@import '@fontsource-variable/inter';
+@import '@fontsource/ibm-plex-mono/400.css';
+@import '@fontsource/ibm-plex-mono/500.css';
+
+/* OPERATIONAL INTELLIGENCE — design tokens (see docs/DESIGN_SYSTEM.md) */
+@theme {
+  --color-bg: #090c12;
+  --color-surface: #101722;
+  --color-elevated: #151e2b;
+  --color-border: #233041;
+  --color-border-strong: #33455c;
+  --color-accent: #5eead4;
+  --color-accent-2: #60a5fa;
+  --color-text: #e8eef5;
+  --color-muted: #8e9cae;
+  --color-warn: #fbbf24;
+  --color-danger: #f87171;
+  --color-ok: #4ade80;
+  --font-display: 'Space Grotesk Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --ease-instrument: cubic-bezier(0.22, 1, 0.36, 1);
+  --animate-fade-in: fade-in 160ms var(--ease-instrument) both;
+  --animate-pop-in: pop-in 180ms var(--ease-instrument) both;
+  --animate-slide-in-right: slide-in-right 240ms var(--ease-instrument) both;
+  --animate-slide-in-left: slide-in-left 240ms var(--ease-instrument) both;
+  --animate-toast-in: toast-in 220ms var(--ease-instrument) both;
+  --animate-sweep: sweep 1.6s linear infinite;
+  --animate-blink: blink 1.4s ease-in-out infinite;
+  --animate-spin-slow: spin 1.1s linear infinite;
+  @keyframes fade-in { from { opacity: 0 } to { opacity: 1 } }
+  @keyframes pop-in { from { opacity: 0; transform: translateY(6px) scale(.98) } to { opacity: 1; transform: none } }
+  @keyframes slide-in-right { from { transform: translateX(100%) } to { transform: translateX(0) } }
+  @keyframes slide-in-left { from { transform: translateX(-100%) } to { transform: translateX(0) } }
+  @keyframes toast-in { from { opacity: 0; transform: translateY(8px) } to { opacity: 1; transform: translateY(0) } }
+  @keyframes sweep { from { background-position: -200% 0 } to { background-position: 200% 0 } }
+  @keyframes blink { 0%, 100% { opacity: 1 } 50% { opacity: .35 } }
+}
+
+:root { color-scheme: dark; --rail-w: 15rem; --rail-w-collapsed: 4rem; }
+
+html, body { background: var(--color-bg); color: var(--color-text); font-family: var(--font-sans); }
+body {
+  min-height: 100dvh;
+  -webkit-font-smoothing: antialiased;
+  font-feature-settings: 'cv11', 'ss01';
+  /* fine-grid instrument texture: 24px minor / 120px major lines, CSS only */
+  background-image:
+    linear-gradient(to right, rgb(94 234 212 / 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(94 234 212 / 0.035) 1px, transparent 1px),
+    linear-gradient(to right, rgb(142 156 174 / 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(142 156 174 / 0.05) 1px, transparent 1px);
+  background-size: 24px 24px, 24px 24px, 120px 120px, 120px 120px;
+  background-attachment: fixed;
+}
+
+::selection { background: rgb(94 234 212 / 0.28); }
+:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; border-radius: 2px; }
+:focus:not(:focus-visible) { outline: none; }
+
+* { scrollbar-width: thin; scrollbar-color: var(--color-border-strong) transparent; }
+
+/* Typographic roles */
+.mono-label { font-family: var(--font-mono); font-size: 0.6875rem; line-height: 1; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-muted); }
+.tabular { font-variant-numeric: tabular-nums; }
+.hairline { border: 1px solid var(--color-border); }
+
+/* Global animation pause (user preference) + OS reduced motion */
+html[data-motion='paused'] *, html[data-motion='paused'] *::before, html[data-motion='paused'] *::after {
+  animation-play-state: paused !important; transition-duration: 0s !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important; }
+}
+
+/* Skeleton shimmer */
+.skeleton-sweep {
+  background-image: linear-gradient(100deg, transparent 30%, rgb(94 234 212 / 0.07) 50%, transparent 70%);
+  background-size: 200% 100%;
+  animation: sweep 1.8s linear infinite;
+}
+
+/* Page enter */
+.page-enter { animation: fade-in 220ms var(--ease-instrument) both; }
+
+/* Hide scrollbars on horizontal tab strips */
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }

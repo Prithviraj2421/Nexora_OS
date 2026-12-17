@@ -1,0 +1,9 @@
+.nx-kmap .react-flow { --xy-background-color: transparent; --xy-edge-stroke: #33455c; --xy-controls-button-background-color: #101722; --xy-controls-button-color: #e8eef5; --xy-controls-button-border-color: #233041; --xy-controls-button-background-color-hover: #151e2b; }
+.nx-kmap .react-flow__attribution { font-size: 9px; background: transparent; }
+.nx-kmap .react-flow__attribution a { color: #566376; }
+.nx-kmap .react-flow__controls { border: 1px solid #233041; box-shadow: none; border-radius: 3px; overflow: hidden; }
+.nx-kmap .react-flow__node { cursor: pointer; }
+.nx-kmap .react-flow__node-lane { cursor: default; pointer-events: none; }
+.nx-kmap .react-flow__handle { opacity: 0; pointer-events: none; width: 1px; height: 1px; min-width: 0; min-height: 0; }
+.nx-kmap .react-flow__edge-path { transition: stroke-opacity 160ms, stroke-width 160ms; }
+.nx-kmap .react-flow__pane { cursor: grab; }

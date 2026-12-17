@@ -1,0 +1,1 @@
+{ "name": "@nexora/memory", "version": "0.1.0", "private": true, "type": "module", "main": "src/index.ts", "types": "src/index.ts", "dependencies": { "@nexora/contracts": "*", "@nexora/database": "*", "zod": "4.6.7" } }

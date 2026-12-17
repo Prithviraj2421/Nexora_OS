@@ -1,0 +1,43 @@
+{
+  "name": "nexora-os",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "NEXORA OS — Multi-Agent Operating System. Orchestrate intelligence. Govern autonomy.",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "engines": {
+    "node": ">=20.19"
+  },
+  "scripts": {
+    "db:dev": "tsx scripts/dev-db.ts",
+    "db:generate": "npm run generate -w @nexora/database",
+    "db:migrate": "tsx scripts/migrate.ts",
+    "db:seed": "tsx scripts/seed.ts",
+    "dev": "tsx scripts/dev.ts",
+    "dev:web": "npm run dev -w @nexora/web",
+    "dev:worker": "npm run dev -w @nexora/worker",
+    "build": "npm run build -w @nexora/web",
+    "start": "tsx scripts/start.ts",
+    "typecheck": "node scripts/typecheck.mjs",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "test:unit": "vitest run --project unit",
+    "test:integration": "vitest run --project integration",
+    "test:e2e": "playwright test"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@playwright/test": "1.66.0",
+    "@types/node": "26.6.12",
+    "dotenv": "18.0.10",
+    "eslint": "10.17.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "tsx": "4.23.16",
+    "typescript": "5.9.3",
+    "typescript-eslint": "8.76.0",
+    "vitest": "5.1.2"
+  }
+}
