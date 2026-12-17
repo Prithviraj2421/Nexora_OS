@@ -9,7 +9,7 @@ import pg from 'pg';
 const url = process.env.DATABASE_URL;
 if (!url) { console.error('[wait-for-db] DATABASE_URL is not set'); process.exit(1); }
 const deadline = Date.now() + Number(process.env.WAIT_FOR_DB_SECONDS ?? 900) * 1000;
-let last = '';
+let last: string;
 for (;;) {
   const c = new pg.Client({ connectionString: url, connectionTimeoutMillis: 5000 });
   try {
