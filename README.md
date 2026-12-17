@@ -150,7 +150,7 @@ Cost = `ceil(tokens × price / 1,000,000)` per direction, in integer micro-USD, 
 
 ## Infrastructure cost
 
-Running locally costs nothing beyond the machine (simulation mode makes no network calls). A hosted deployment needs: one PostgreSQL instance, one long-running Node process for the worker, and one Node process for the web app; no other services. These were **not priced or load-tested**, so no monthly figure is claimed. Live mode adds model spend, which the Budget Firewall caps per run, workflow, agent and workspace.
+Running locally costs nothing beyond the machine (simulation mode makes no network calls). A hosted deployment needs: one PostgreSQL instance, one long-running Node process for the worker, and one Node process for the web app; no other services. A one-service free-tier demo setup (Render + Neon, never deployed) is described in [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md). These were **not priced or load-tested**, so no monthly figure is claimed. Live mode adds model spend, which the Budget Firewall caps per run, workflow, agent and workspace.
 
 ## AI-tool disclosure
 
